@@ -101,7 +101,7 @@
     font-weight: 600;
     color: #f7f2f8;
   }
-  a, button.acao {
+  a.botao-link, button.acao {
     display: block;
     width: 100%;
     font: 700 1.1rem system-ui, -apple-system, sans-serif;
@@ -114,7 +114,7 @@
     cursor: pointer;
     transition: transform 0.12s ease;
   }
-  a:active, button.acao:active {
+  a.botao-link:active, button.acao:active {
     transform: scale(0.97);
   }
   .principal {
@@ -140,6 +140,24 @@
   }
   #escolha:not([hidden]) {
     display: flex;
+  }
+  .caixa-discord {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .caixa-discord[hidden] {
+    display: none;
+  }
+  .link-discord {
+    color: #9ba7ff;
+    font-weight: 700;
+    text-decoration: underline;
+    word-break: break-all;
   }
   .link-pontilhado {
     margin-top: 2px;
@@ -181,18 +199,21 @@
     >
     <p class="frase-canal">Canal na área! Cola lá, se inscreve e chama a galera 🚀</p>
 
-    <a class="principal" href="https://youtube.com/@lucassilva-b3l3o?sub_confirmation=1" target="_blank" rel="noopener">🔔 Inscrever-se</a>
+    <a class="botao-link principal" href="https://youtube.com/@lucassilva-b3l3o?sub_confirmation=1" target="_blank" rel="noopener">🔔 Inscrever-se</a>
 
     <button type="button" class="acao" id="ver" aria-expanded="false">▶️ Ver os vídeos</button>
     <div id="escolha" hidden>
       <p style="margin:0">Qual? Vídeos ou Shorts?</p>
       <button type="button" class="acao" id="videos">🎬 Vídeos</button>
       <p id="aviso" class="aviso-texto" role="status"></p>
-      <a href="https://youtube.com/@lucassilva-b3l3o/shorts" target="_blank" rel="noopener">📱 Shorts</a>
+      <a class="botao-link" href="https://youtube.com/@lucassilva-b3l3o/shorts" target="_blank" rel="noopener">📱 Shorts</a>
     </div>
 
-    <button type="button" class="acao discord" id="discord">💬 Falar com o Lucas no Discord</button>
-    <p id="aviso-discord" class="aviso-texto" role="status"></p>
+    <button type="button" class="acao discord" id="discord" aria-expanded="false">💬 Falar com o Lucas no Discord</button>
+    <div id="caixa-discord" class="caixa-discord" hidden>
+      <p id="aviso-discord" class="aviso-texto" role="status"></p>
+      <a class="link-discord" href="https://discord.gg/VvWVAeZyQP" target="_blank" rel="noopener">https://discord.gg/VvWVAeZyQP</a>
+    </div>
 
     <button type="button" class="acao" id="copiar">🔗 Copiar link do canal</button>
     <div class="link-pontilhado" id="link-canal">https://youtube.com/@lucassilva-b3l3o</div>
@@ -222,8 +243,15 @@
     document.getElementById("aviso").textContent = "Aviso ⚠️: vídeos estão privados, o aplicativo irá atualizar quando os vídeos forem públicos!!";
   });
 
-  document.getElementById("discord").addEventListener("click", () => {
-    document.getElementById("aviso-discord").textContent = "Aviso ⚠️: o contato vai para o servidor, não o meu perfil. O link do servidor chega em breve!";
+  document.getElementById("discord").addEventListener("click", (e) => {
+    const caixaDiscord = document.getElementById("caixa-discord");
+    const avisoDiscord = document.getElementById("aviso-discord");
+    const abrir = caixaDiscord.hidden;
+    caixaDiscord.hidden = !abrir;
+    e.currentTarget.setAttribute("aria-expanded", String(abrir));
+    if (abrir) {
+      avisoDiscord.textContent = "Aviso ⚠️: o contato vai para o servidor, não o meu perfil.";
+    }
   });
 
   document.getElementById("copiar").addEventListener("click", async (e) => {

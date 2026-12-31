@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Palavra pra Você</title>
-<meta name="claude:search" content="Página de divulgação do canal de Lucas Silva no YouTube, com botões para se inscrever, mandar no WhatsApp e copiar o link. Visual escuro com vermelho.">
+<meta name="claude:search" content="Página de divulgação do canal de Lucas Silva no YouTube, com botões para se inscrever, falar no Discord e copiar o link. Visual escuro com vermelho.">
 <style>
   :root { box-sizing:border-box; color-scheme:dark; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
   body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 0,#5a1020 0,#140c17 55%,#0b080d 100%) fixed #0b080d; color:#fff; font-family:system-ui,sans-serif; text-align:center; }
@@ -50,6 +50,9 @@
     <p id="aviso" role="status" style="color:#ffd23f;font-weight:700"></p>
     <a href="https://youtube.com/@lucassilva-b3l3o/shorts" target="_blank" rel="noopener">📱 Shorts</a>
   </div>
+  <a href="https://youtu.be/KPRTrWggWvQ" target="_blank" rel="noopener">🎵 Primeira música</a>
+  <a href="https://youtu.be/guQBJydVFU8" target="_blank" rel="noopener">🎶 Segunda música</a>
+  <p style="font-size:.85rem">Músicas feitas com IA</p>
   <a href="https://discord.gg/VvWVAeZyQP" target="_blank" rel="noopener" style="background:#5865f2;border:0">💬 Falar com o Lucas no Discord</a>
   <p style="color:#ffd98a;font-size:.9rem">Aviso ⚠️: o contato vai para o servidor, não o meu perfil</p>
   
@@ -63,8 +66,4 @@
     const caixa = document.getElementById("escolha");
     const abrir = caixa.hidden;
     caixa.hidden = !abrir;
-    caixa.style.display = abrir ? "flex" : "none";
-    e.currentTarget.setAttribute("aria-expanded", abrir);
-  });
-  document.getElementById("videos").addEventListener("click", () => {
-    document.getElementById("aviso").textContent = "Aviso ⚠️: vídeos estão privados, o aplica
+    caixa.style.display = abrir ? "
